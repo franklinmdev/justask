@@ -442,6 +442,22 @@ describe("times", () => {
 	);
 
 	it.each([
+		["17:30h", "17:30h", ["17:30"]],
+		["cierre 9:30h de la mañana", "9:30h de la mañana", ["09:30"]],
+		["call 5:30h in the afternoon", "5:30h in the afternoon", ["17:30"]],
+		["7:15h", "7:15h", ["07:15", "19:15"]],
+		["entrega 9:30 hrs de la tarde", "9:30 hrs de la tarde", ["21:30"]],
+	])("reads a bare clock with an hour suffix (#255): %s", (text, span, at) => {
+		expect(times(text)).toEqual(at.map((time) => [span, time]));
+		expect(amounts(text)).toEqual([]);
+		expect(dates(text)).toEqual([]);
+	});
+
+	it("does not treat a longer word starting with h as an hour suffix (#255)", () => {
+		expect(times("17:30hours")).toEqual([]);
+	});
+
+	it.each([
 		["taxi a las 12.99", 12.99],
 		["taxi a las 12.30 pesos", 12.3],
 		["lunch at 12.30", 12.3],

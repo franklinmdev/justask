@@ -1543,8 +1543,11 @@ const TIME_RULES: TimeRule[] = [
 		read: (m) => readClock(m, 1),
 	},
 	{
-		// "17:00", "3:30"
-		re: new RegExp(`${b}(\\d{1,2}):(\\d{2})()()()()${e}${NOT_A_TIME}`, "g"),
+		// "17:00", "3:30", "9:30h de la mañana". A suffix can carry a part of the day.
+		re: new RegExp(
+			`${b}(\\d{1,2}):(\\d{2})()()(?:\\s*(?:h|hrs?)(?![a-z])${MERIDIEM})?${e}${NOT_A_TIME}`,
+			"g",
+		),
 		read: (m) => readClock(m, 1),
 	},
 	{
